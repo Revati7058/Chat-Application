@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraChat | Premium Communication</title>
+    <meta name="description" content="A modern, sleek, and fast chat application built with premium aesthetics.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="royal">
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">AC</div>
+            <h1 class="splash-text">AuraChat</h1>
+            <div class="splash-loader"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="app-container" id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <div class="header-top">
+                    <button id="mobileMenuBtn" class="action-btn mobile-only" title="Menu">☰</button>
+                    <h1>AuraChat</h1>
+                    <div class="header-btns">
+                        <button id="addContactBtn" class="action-btn" title="Add Contact">➕</button>
+                        <button id="themeToggle" class="action-btn">🌓</button>
+                        <button id="settingsBtn" class="action-btn">⚙️</button>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="contactSearch" placeholder="Search contacts...">
+                </div>
+            </header>
+            <div class="chat-list" id="chatList">
+                <!-- Dynamic Content Load -->
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="user-info" id="chatHeaderInfo">
+                    <h2 id="currentChatName">Jane Doe</h2>
+                    <p id="currentChatStatus">Online</p>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" id="searchBtn">🔍</button>
+                    <button class="action-btn" id="profileToggle">ℹ️</button>
+                </div>
+            </header>
+
+            <!-- Inline Search -->
+            <div id="inlineSearch" class="inline-search">
+                <input type="text" id="inlineSearchInput" placeholder="Search messages...">
+                <button id="closeSearch" class="action-btn">✕</button>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <!-- Messages will be loaded dynamically -->
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <span>is typing...</span>
+                </div>
+            </div>
+
+            <form class="input-area" id="messageForm">
+                <!-- Reply Preview -->
+                <div id="replyPreview" class="reply-preview">
+                    <div class="reply-preview-info">
+                        <small id="replySender"></small>
+                        <p id="replyText"></p>
+                    </div>
+                    <button type="button" id="cancelReply" class="action-btn">✕</button>
+                </div>
+
+                <label for="fileInput" class="action-btn">📎</label>
+                <input type="file" id="fileInput" style="display: none;" accept="image/*">
+                <button type="button" class="action-btn" id="voiceBtn">🎤</button>
+                <button type="button" class="action-btn" id="emojiBtn">😊</button>
+                <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                <button type="submit" class="send-btn">Send</button>
+                <div class="emoji-picker" id="emojiPicker">
+                    <span>😊</span><span>😂</span><span>❤️</span><span>👍</span><span>🎉</span>
+                    <span>🔥</span><span>🙌</span><span>✨</span><span>😎</span><span>👋</span>
+                </div>
+            </form>
+        </main>
+
+        <!-- Profile Sidebar -->
+        <aside class="profile-sidebar" id="profileSidebar">
+            <header class="profile-header">
+                <div class="profile-avatar-large" id="profileAvatar">JD</div>
+                <h2 id="profileName">Jane Doe</h2>
+                <p id="profileStatusText">Online</p>
+            </header>
+            <div class="profile-content">
+                <div class="profile-section">
+                    <h3>Media & Files</h3>
+                    <div class="media-grid"></div>
+                </div>
+                <div class="profile-section">
+                    <h3>Starred Messages</h3>
+                    <div id="starredList" class="starred-list">
+                        <p class="empty-msg">No starred messages</p>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3>Settings</h3>
+                    <button class="theme-btn" id="themeToggle">🌓 Cycle Theme</button>
+                    <button class="theme-btn" id="exportBtn">📥 Export Chat</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Premium Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content settings-dashboard">
+            <div class="modal-glass-bg"></div>
+            <header class="modal-header">
+                <div class="header-title">
+                    <span class="icon">⚙️</span>
+                    <h2>Settings</h2>
+                </div>
+                <button id="closeSettings" class="action-btn">✕</button>
+            </header>
+            <div class="modal-body">
+                <section class="user-profile-card">
+                    <div class="profile-glow-ring">
+                        <div class="user-avatar-large" id="userAvatarEdit">AD</div>
+                    </div>
+                    <div class="profile-main-info">
+                        <div class="input-group">
+                            <label><span class="label-icon">👤</span> Your Name</label>
+                            <input type="text" id="userNameInput" placeholder="Enter your name">
+                        </div>
+                        <div class="input-group">
+                            <label><span class="label-icon">📝</span> About</label>
+                            <input type="text" id="userAboutInput" placeholder="Status... Hey there!">
+                        </div>
+                    </div>
+                </section>
+
+                <div class="settings-divider"><span>Application Preference</span></div>
+
+                <section class="settings-grid">
+                    <div class="settings-card">
+                        <div class="card-info">
+                            <span class="card-icon">🔵</span>
+                            <div class="card-text">
+                                <h4>Read Receipts</h4>
+                                <p>Control your visibility</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="readReceiptsToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="card-info">
+                            <span class="card-icon">🔔</span>
+                            <div class="card-text">
+                                <h4>Notifications</h4>
+                                <p>Desktop alerts & banners</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notificationsToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="card-info">
+                            <span class="card-icon">🎵</span>
+                            <div class="card-text">
+                                <h4>Sound Effects</h4>
+                                <p>UI interaction sounds</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="soundsToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <div class="settings-footer">
+                    <button id="clearChatsBtn" class="action-btn"
+                        style="background: rgba(255, 68, 68, 0.1); color: #ff4444; border: 1px solid rgba(255, 68, 68, 0.2); width: auto; padding: 0.8rem 1.2rem; margin-right: auto;">🗑️
+                        Clear All</button>
+                    <button class="save-btn" id="saveProfileBtn">
+                        Save Changes <span class="btn-shine"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div id="addContactModal" class="modal">
+        <div class="modal-content settings-dashboard">
+            <div class="modal-glass-bg"></div>
+            <header class="modal-header">
+                <div class="header-title">
+                    <span class="icon">👤</span>
+                    <h2>Add New Contact</h2>
+                </div>
+                <button id="closeAddContact" class="action-btn">✕</button>
+            </header>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Contact Name</label>
+                    <input type="text" id="newContactName" placeholder="Enter name...">
+                </div>
+                <div class="input-group">
+                    <label>Initial Message</label>
+                    <input type="text" id="newContactMsg" placeholder="Say hello...">
+                </div>
+                <div class="settings-footer" style="border-top: none; padding-top: 0;">
+                    <button class="save-btn" id="saveContactBtn">
+                        Save Contact <span class="btn-shine"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
